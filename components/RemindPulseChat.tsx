@@ -6,7 +6,7 @@ type Phase = "idle" | "typing" | "done";
 
 // Timing for one loop of the demo.
 const TYPING_MS = 1800; // "typing…" indicator before the message lands
-const HOLD_MS = 3000; // how long the delivered message stays before replaying
+const HOLD_MS = 5000; // how long the delivered message stays before replaying
 
 // The RemindPulse proof, shown as a live WhatsApp exchange that loops like a GIF
 // so a late viewer still catches it: "typing…" → the reminder arrives → it holds
