@@ -4,9 +4,14 @@ import { useEffect, useRef, useState } from "react";
 
 type Phase = "idle" | "typing" | "done";
 
-// The RemindPulse proof, shown as a live WhatsApp exchange: when it scrolls into
-// view the clinic appears to be "typing…", then the reminder arrives. Reduced
-// motion jumps straight to the delivered message.
+// Timing for one loop of the demo.
+const TYPING_MS = 1800; // "typing…" indicator before the message lands
+const HOLD_MS = 3000; // how long the delivered message stays before replaying
+
+// The RemindPulse proof, shown as a live WhatsApp exchange that loops like a GIF
+// so a late viewer still catches it: "typing…" → the reminder arrives → it holds
+// for a few seconds → it replays. The loop only runs while the card is on screen,
+// and reduced motion jumps straight to the delivered message with no animation.
 export function RemindPulseChat() {
   const ref = useRef<HTMLElement>(null);
   const [phase, setPhase] = useState<Phase>("idle");
@@ -19,28 +24,53 @@ export function RemindPulseChat() {
     const el = ref.current;
     if (!el) return;
 
-    let done = 0;
+    let inView = false;
+    const timers: number[] = [];
+    const clear = () => {
+      timers.forEach((t) => clearTimeout(t));
+      timers.length = 0;
+    };
+
+    // One loop: typing → hold on the delivered message → repeat while in view.
+    const cycle = () => {
+      setPhase("typing");
+      timers.push(
+        window.setTimeout(() => {
+          setPhase("done");
+          timers.push(
+            window.setTimeout(() => {
+              if (inView) cycle();
+            }, HOLD_MS),
+          );
+        }, TYPING_MS),
+      );
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          io.disconnect();
-          setPhase("typing");
-          done = window.setTimeout(() => setPhase("done"), 1800);
+        const visible = entries[0]?.isIntersecting ?? false;
+        if (visible && !inView) {
+          inView = true;
+          clear();
+          cycle();
+        } else if (!visible && inView) {
+          inView = false;
+          clear();
+          setPhase("done"); // rest on the message while off-screen
         }
       },
       { threshold: 0.45 },
     );
     io.observe(el);
 
-    // Safety net: if it's never scrolled into view (or the observer is
-    // bypassed), show the delivered message rather than an empty chat.
-    const failsafe = window.setTimeout(
-      () => setPhase((p) => (p === "idle" ? "done" : p)),
-      5000,
-    );
+    // Safety net: if it's never scrolled into view, still show the message.
+    const failsafe = window.setTimeout(() => {
+      if (!inView) setPhase((p) => (p === "idle" ? "done" : p));
+    }, 6000);
+
     return () => {
       io.disconnect();
-      clearTimeout(done);
+      clear();
       clearTimeout(failsafe);
     };
   }, []);
