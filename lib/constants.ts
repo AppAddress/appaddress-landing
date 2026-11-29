@@ -11,8 +11,12 @@ export const COMPANY_NAME = "AppAddress";
 
 export const TAGLINE = "We build highly effective, custom-made products.";
 
+// Hero display statement, across two lines (set large in Geist).
+export const HERO_LINE_A = "A product house.";
+export const HERO_LINE_B = "We build software that lasts.";
+
 export const HERO_SUPPORTING =
-  "A product house crafting software that solves real problems — built to be effective, tailored, and lasting.";
+  "An independent studio building effective, custom-made software — and the home of RemindPulse.";
 
 // Placeholder business contact. Will later be swapped for a business-domain
 // address — change it here and it updates everywhere.
