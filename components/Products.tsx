@@ -23,7 +23,7 @@ export function Products() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(30rem 24rem at 100% 0%, rgba(67,56,202,0.22), transparent 62%)",
+                "radial-gradient(30rem 24rem at 100% 0%, rgb(var(--glow-indigo) / 0.22), transparent 62%)",
             }}
           />
           <div className="relative grid items-center gap-10 p-8 sm:p-10 lg:grid-cols-2 lg:gap-12">

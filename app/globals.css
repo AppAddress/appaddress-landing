@@ -25,6 +25,13 @@
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* RGB triplets of the brand glow colours, so the inline gradient alphas stay
+   token-driven: rgb(var(--glow-indigo) / <alpha>). */
+:root {
+  --glow-indigo: 67 56 202;
+  --glow-accent: 139 133 245;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -34,6 +41,14 @@ body {
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Keep a lone word from stranding on the last line of body copy. */
+p,
+dd,
+li,
+figcaption {
+  text-wrap: pretty;
 }
 
 /* Theme the surfaces we didn't draw so they carry the palette too. */

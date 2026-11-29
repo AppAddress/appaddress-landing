@@ -17,7 +17,7 @@ export function Monogram({
       aria-label="AppAddress"
       style={
         glow
-          ? { filter: "drop-shadow(0 22px 70px rgba(67,56,202,0.55))" }
+          ? { filter: "drop-shadow(0 22px 70px rgb(var(--glow-indigo) / 0.55))" }
           : undefined
       }
     >

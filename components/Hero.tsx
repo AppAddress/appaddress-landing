@@ -15,7 +15,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(42rem 34rem at 10% 115%, rgba(67,56,202,0.30), transparent 60%)",
+            "radial-gradient(42rem 34rem at 10% 115%, rgb(var(--glow-indigo) / 0.30), transparent 60%)",
         }}
       />
       <div
@@ -23,7 +23,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(34rem 30rem at 94% -12%, rgba(139,133,245,0.12), transparent 60%)",
+            "radial-gradient(34rem 30rem at 94% -12%, rgb(var(--glow-accent) / 0.12), transparent 60%)",
         }}
       />
 
@@ -39,7 +39,7 @@ export function Hero() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               href="#products"
-              className="inline-flex items-center justify-center rounded-full bg-indigo px-6 py-3 text-sm font-medium text-ink shadow-[0_14px_40px_-12px_rgba(67,56,202,0.8)] transition hover:bg-indigo-strong active:scale-[0.98]"
+              className="inline-flex items-center justify-center rounded-full bg-indigo px-6 py-3 text-sm font-medium text-ink shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] transition hover:bg-indigo-strong active:scale-[0.98]"
             >
               See our work
             </a>
@@ -61,7 +61,7 @@ export function Hero() {
               className="breathe pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(58% 52% at 34% 76%, rgba(67,56,202,0.5), transparent 70%)",
+                  "radial-gradient(58% 52% at 34% 76%, rgb(var(--glow-indigo) / 0.5), transparent 70%)",
               }}
             />
             <Monogram glow className="monogram-reveal relative w-full" />
