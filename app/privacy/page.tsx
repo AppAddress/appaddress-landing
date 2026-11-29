@@ -29,7 +29,7 @@ function Section({
   return (
     <section id={id} className="scroll-mt-20 space-y-4">
       <h2 className="text-xl font-semibold text-ink">{title}</h2>
-      <div className="space-y-4 leading-relaxed text-ink-soft">{children}</div>
+      <div className="space-y-4 leading-relaxed text-muted">{children}</div>
     </section>
   );
 }
@@ -37,7 +37,7 @@ function Section({
 export default function PrivacyPolicy() {
   return (
     <>
-      <header className="border-b border-line bg-surface/85 backdrop-blur">
+      <header className="border-b border-line bg-base/80 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6">
           <Link
             href="/"
@@ -47,7 +47,7 @@ export default function PrivacyPolicy() {
           </Link>
           <Link
             href="/"
-            className="text-sm font-medium text-ink-soft transition-colors hover:text-accent"
+            className="text-sm font-medium text-muted transition-colors hover:text-accent"
           >
             ← Back to home
           </Link>
@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
               For any question about this policy or your data, contact us at{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-accent underline underline-offset-2 hover:text-accent-strong"
+                className="text-accent underline underline-offset-2 hover:text-ink"
               >
                 {CONTACT_EMAIL}
               </a>
@@ -206,7 +206,7 @@ export default function PrivacyPolicy() {
                 removed, email{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-accent underline underline-offset-2 hover:text-accent-strong"
+                  className="text-accent underline underline-offset-2 hover:text-ink"
                 >
                   {CONTACT_EMAIL}
                 </a>{" "}
@@ -266,7 +266,7 @@ export default function PrivacyPolicy() {
               can be sent to{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="text-accent underline underline-offset-2 hover:text-accent-strong"
+                className="text-accent underline underline-offset-2 hover:text-ink"
               >
                 {CONTACT_EMAIL}
               </a>
