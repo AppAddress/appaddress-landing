@@ -8,7 +8,7 @@ export function Contact() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(38rem 26rem at 50% 120%, rgba(67,56,202,0.22), transparent 60%)",
+            "radial-gradient(38rem 26rem at 50% 120%, rgb(var(--glow-indigo) / 0.22), transparent 60%)",
         }}
       />
       <div

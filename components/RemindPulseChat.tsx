@@ -52,7 +52,7 @@ export function RemindPulseChat() {
         <div className="flex items-center gap-3 bg-[#202C33] px-4 py-3">
           <span
             aria-hidden
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00A884] text-sm font-semibold text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#008069] text-sm font-semibold text-white"
           >
             DS
           </span>
