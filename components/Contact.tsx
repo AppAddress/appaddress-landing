@@ -11,7 +11,10 @@ export function Contact() {
             "radial-gradient(38rem 26rem at 50% 120%, rgba(67,56,202,0.22), transparent 60%)",
         }}
       />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:py-28 lg:grid-cols-12 lg:items-end lg:gap-16">
+      <div
+        data-reveal
+        className="relative mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:py-28 lg:grid-cols-12 lg:items-end lg:gap-16"
+      >
         <div className="lg:col-span-6">
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Let&rsquo;s talk.

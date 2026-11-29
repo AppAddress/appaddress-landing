@@ -38,7 +38,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} font-sans`}>{children}</body>
+      <body className={`${geistSans.variable} font-sans`}>
+        <div className="grain" aria-hidden />
+        {children}
+      </body>
     </html>
   );
 }

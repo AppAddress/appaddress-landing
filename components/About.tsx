@@ -3,7 +3,10 @@ import { COMPANY_NAME } from "@/lib/constants";
 export function About() {
   return (
     <section id="about" className="border-t border-line">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
+      <div
+        data-reveal
+        className="mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16"
+      >
         <h2 className="text-3xl font-semibold leading-snug tracking-tight text-ink sm:text-4xl lg:col-span-6">
           {/* COMPANY_NAME is the exact legal name — Meta verification anchor. */}
           {COMPANY_NAME} is the company behind RemindPulse.

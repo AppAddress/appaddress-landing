@@ -16,7 +16,7 @@ const VALUES = [
 export function WhatWeDo() {
   return (
     <section id="what-we-do" className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+      <div data-reveal className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
         <h2 className="max-w-2xl text-3xl font-semibold leading-snug tracking-tight text-ink sm:text-4xl">
           A product house that builds its own software, end to end.
         </h2>

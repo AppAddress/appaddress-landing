@@ -17,7 +17,11 @@ export function Nav() {
         <ul className="flex items-center gap-7 text-sm text-muted">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="transition-colors hover:text-ink">
+              <a
+                href={link.href}
+                data-nav
+                className="transition-colors hover:text-ink"
+              >
                 {link.label}
               </a>
             </li>

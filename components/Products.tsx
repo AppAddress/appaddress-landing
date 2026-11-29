@@ -1,4 +1,5 @@
 import { PRODUCTS } from "@/lib/constants";
+import { RemindPulseChat } from "./RemindPulseChat";
 
 export function Products() {
   const flagship = PRODUCTS[0];
@@ -13,7 +14,10 @@ export function Products() {
         </p>
 
         {/* The live product leads with a concrete proof, not a generic card. */}
-        <div className="relative mt-10 overflow-hidden rounded-3xl border border-line bg-panel">
+        <div
+          data-reveal
+          className="relative mt-10 overflow-hidden rounded-3xl border border-line bg-panel"
+        >
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0"
@@ -48,7 +52,7 @@ export function Products() {
               </a>
             </div>
 
-            <RemindPulsePreview />
+            <RemindPulseChat />
           </div>
         </div>
 
@@ -57,54 +61,6 @@ export function Products() {
         </p>
       </div>
     </section>
-  );
-}
-
-// The product shown, not told: a sample reminder exactly as a patient receives
-// it on WhatsApp, from a verified business. RemindPulse sends one-way reminders,
-// so there are no in-chat actions to confirm or reschedule.
-function RemindPulsePreview() {
-  return (
-    <figure className="w-full">
-      <div className="overflow-hidden rounded-2xl border border-line">
-        {/* Chat header — the verified business the patient is messaging with. */}
-        <div className="flex items-center gap-3 bg-[#202C33] px-4 py-3">
-          <span
-            aria-hidden
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#00A884] text-sm font-semibold text-white"
-          >
-            DS
-          </span>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="truncate text-sm font-medium text-[#E9EDEF]">
-                Dr. Shah&rsquo;s Clinic
-              </span>
-              <VerifiedIcon />
-            </div>
-            <span className="text-xs text-[#8696A0]">Business account</span>
-          </div>
-        </div>
-
-        {/* Chat body — WhatsApp dark wallpaper, one incoming reminder bubble. */}
-        <div className="bg-[#0B141A] px-3 py-5">
-          <div className="max-w-[86%] rounded-xl rounded-tl-sm bg-[#202C33] px-3 py-2 shadow-[0_1px_1px_rgba(0,0,0,0.3)]">
-            <p className="text-[13px] leading-relaxed text-[#E9EDEF]">
-              Hi Priya — this is a reminder of your appointment at{" "}
-              <span className="font-medium">Dr. Shah&rsquo;s Clinic</span>{" "}
-              tomorrow (Wed) at 4:30&nbsp;PM. Please arrive 10 minutes early.
-            </p>
-            <span className="mt-1 block text-right text-[11px] text-[#8696A0]">
-              9:02 AM
-            </span>
-          </div>
-        </div>
-      </div>
-      <figcaption className="mt-3 px-1 text-xs leading-relaxed text-faint">
-        A sample RemindPulse reminder — delivered over WhatsApp, nothing for
-        patients to install.
-      </figcaption>
-    </figure>
   );
 }
 
@@ -123,23 +79,6 @@ function ArrowIcon() {
     >
       <path d="M5 12h14" />
       <path d="M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-// WhatsApp Business verified badge — green seal with a white check.
-function VerifiedIcon() {
-  return (
-    <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" className="shrink-0">
-      <circle cx="12" cy="12" r="11" fill="#25D366" />
-      <path
-        d="M7 12.4l3.1 3.1L17 8.6"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
     </svg>
   );
 }

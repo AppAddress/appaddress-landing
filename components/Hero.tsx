@@ -39,25 +39,33 @@ export function Hero() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
               href="#products"
-              className="inline-flex items-center justify-center rounded-full bg-indigo px-6 py-3 text-sm font-medium text-ink shadow-[0_14px_40px_-12px_rgba(67,56,202,0.8)] transition-colors hover:bg-indigo-strong"
+              className="inline-flex items-center justify-center rounded-full bg-indigo px-6 py-3 text-sm font-medium text-ink shadow-[0_14px_40px_-12px_rgba(67,56,202,0.8)] transition hover:bg-indigo-strong active:scale-[0.98]"
             >
               See our work
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex items-center justify-center rounded-full border border-line px-6 py-3 text-sm font-medium text-ink transition hover:border-accent hover:text-accent active:scale-[0.98]"
             >
               Get in touch
             </a>
           </div>
         </div>
 
-        {/* The signature mark, lit. */}
+        {/* The signature mark, lit — it rises and the glow settles on load,
+            then breathes. */}
         <div className="relative lg:col-span-5">
-          <Monogram
-            glow
-            className="glow-in mx-auto w-full max-w-[20rem] lg:max-w-[23rem]"
-          />
+          <div className="relative mx-auto w-full max-w-[20rem] lg:max-w-[23rem]">
+            <div
+              aria-hidden
+              className="breathe pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(58% 52% at 34% 76%, rgba(67,56,202,0.5), transparent 70%)",
+              }}
+            />
+            <Monogram glow className="monogram-reveal relative w-full" />
+          </div>
         </div>
       </div>
     </section>
