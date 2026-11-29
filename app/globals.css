@@ -2,22 +2,25 @@
 
 /*
   Brand tokens — AppAddress.
-  Quiet, premium software-studio feel. Light mode default.
-  Accent is a disciplined deep indigo (deliberately NOT RemindPulse's teal),
-  so the parent brand reads as independent and sits above its products.
-  Swap --color-accent during the later UI/UX polish pass to retheme everything.
+  The identity is dark indigo: a near-black #16161D canvas lit by a deep indigo
+  (#4338CA) glow, with a periwinkle (#8B85F5) accent — the exact colours of the
+  nested-"AA" monogram. Geist carries everything; hierarchy comes from weight and
+  scale, not a second family. Light is the material: the indigo glow echoes the
+  logo's own light source wherever the page needs depth.
 */
 @theme {
-  --color-ink: #16161d;
-  --color-ink-soft: #3f3f4a;
-  --color-muted: #6b6b76;
-  --color-line: #e7e7ec;
-  --color-surface: #ffffff;
-  --color-surface-soft: #f7f7f9;
+  --color-base: #16161d; /* page canvas */
+  --color-panel: #1c1c26; /* raised panels / surfaces */
+  --color-elevated: #212130; /* nested surfaces on panels */
 
-  --color-accent: #4338ca;
-  --color-accent-strong: #3730a3;
-  --color-accent-soft: #eef0ff;
+  --color-ink: #f7f7fc; /* primary text — the monogram white */
+  --color-muted: #a1a1ab; /* secondary text */
+  --color-faint: #8e8e9a; /* tertiary / meta */
+  --color-line: #2a2a36; /* hairlines & borders on dark */
+
+  --color-indigo: #4338ca; /* deep brand indigo — primary, glows */
+  --color-indigo-strong: #3730a3;
+  --color-accent: #8b85f5; /* periwinkle — links, highlights, status */
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -28,17 +31,31 @@ html {
 }
 
 body {
-  background: var(--color-surface);
+  background: var(--color-base);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* Honour users who prefer reduced motion. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+/* Theme the surfaces we didn't draw so they carry the palette too. */
+::selection {
+  background: rgba(139, 133, 245, 0.28);
+  color: #fff;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f2f3d;
+  border: 3px solid var(--color-base);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b3b4c;
+}
+html {
+  scrollbar-color: #2f2f3d var(--color-base);
 }
 
 /* Account for the sticky header when anchor-scrolling to a section. */
@@ -49,6 +66,44 @@ section[id] {
 /* Clear, consistent keyboard focus for accessibility. */
 :focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: 2px;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* The single orchestrated entrance — the hero only. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+@keyframes glow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.glow-in {
+  animation: glow-in 1s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .glow-in {
+    animation: none;
+  }
 }
