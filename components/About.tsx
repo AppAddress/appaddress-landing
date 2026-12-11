@@ -13,14 +13,14 @@ export function About() {
         </h2>
         <div className="lg:col-span-6">
           <p className="text-lg leading-relaxed text-muted">
-            We&rsquo;re an independent studio in Pune, India — building software
+            We&rsquo;re an independent studio in MH (Maharashtra), India — building software
             with global ambition, focused on shipping effective, custom-made
             tools that last.
           </p>
           <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6 text-sm">
             <div>
               <dt className="text-faint">Based in</dt>
-              <dd className="mt-1 text-ink">Pune, India</dd>
+              <dd className="mt-1 text-ink">MH, India</dd>
             </div>
             <div>
               <dt className="text-faint">Model</dt>
