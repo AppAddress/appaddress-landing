@@ -33,7 +33,7 @@ export const PRODUCTS: Product[] = [
     name: "RemindPulse",
     blurb:
       "Automated WhatsApp appointment reminders for clinics. Fewer no-shows, less manual follow-up.",
-    url: "https://remindpulse.appaddress.net",
+    url: "https://remindpulse.in",
   },
 ];
 

@@ -54,5 +54,5 @@ npm run build    # production build
 3. **DNS is on Cloudflare.** Add the records Vercel shows (an **A record** for the apex,
    a **CNAME** for `www`). Set them to **DNS only (grey cloud — NOT proxied)**; the orange
    proxy breaks Vercel verification/SSL. Do **not** change nameservers.
-4. ⚠️ `remindpulse.appaddress.net` already points to the RemindPulse app on Cloudflare —
-   **leave that record untouched.** Only add the apex `@` and `www`.
+4. ⚠️ RemindPulse now lives at its own domain, `remindpulse.in` — the AppAddress site
+   links out to it. Only add the apex `@` and `www` for `appaddress.net` here.
